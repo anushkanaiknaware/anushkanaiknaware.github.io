@@ -1,0 +1,185 @@
+---
+layout: default
+title: Travel Map
+map_page: true
+---
+
+<main class="travel-map" id="travel-map">
+  <header class="travel-map-header">
+    <h1>Places I've Been</h1>
+    <p class="travel-map-count" aria-live="polite"></p>
+  </header>
+
+  <div id="travel-map-app" aria-label="Interactive map of the United States"></div>
+
+  <div class="map-legend" aria-label="Map legend">
+    <span><i class="legend-swatch visited-swatch" aria-hidden="true"></i> Visited</span>
+    <span><i class="legend-swatch unvisited-swatch" aria-hidden="true"></i> Not visited</span>
+  </div>
+</main>
+
+<script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.3.1",
+      "react/": "https://esm.sh/react@18.3.1/",
+      "react-dom": "https://esm.sh/react-dom@18.3.1",
+      "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+      "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+      "react-simple-maps": "https://esm.sh/react-simple-maps@3.0.0?external=react"
+    }
+  }
+</script>
+<script type="module">
+  import React, { useEffect, useState } from "react";
+  import { createRoot } from "react-dom/client";
+  import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+
+  const h = React.createElement;
+  const geographyUrl = "https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json";
+  const storageKey = "anushka-travel-map-visited-v3";
+  const initialVisited = [
+    "Alaska",
+    "Arizona",
+    "California",
+    "Colorado",
+    "Connecticut",
+    "Delaware",
+    "District of Columbia",
+    "Florida",
+    "Hawaii",
+    "Idaho",
+    "Illinois",
+    "Indiana",
+    "Iowa",
+    "Kansas",
+    "Kentucky",
+    "Louisiana",
+    "Maine",
+    "Maryland",
+    "Massachusetts",
+    "Michigan",
+    "Minnesota",
+    "Missouri",
+    "Montana",
+    "Nebraska",
+    "Nevada",
+    "New Hampshire",
+    "New Jersey",
+    "New Mexico",
+    "New York",
+    "Ohio",
+    "Oregon",
+    "Pennsylvania",
+    "Rhode Island",
+    "South Carolina",
+    "Texas",
+    "Utah",
+    "Vermont",
+    "Virginia",
+    "Washington",
+    "West Virginia",
+    "Wisconsin",
+    "Wyoming"
+  ];
+  const territories = [
+    "American Samoa",
+    "Guam",
+    "Northern Mariana Islands",
+    "Puerto Rico",
+    "U.S. Virgin Islands"
+  ];
+
+  function readVisited() {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved === null) return new Set(initialVisited);
+      const places = JSON.parse(saved);
+      return new Set(Array.isArray(places) ? places : initialVisited);
+    } catch {
+      return new Set(initialVisited);
+    }
+  }
+
+  function TravelMap() {
+    const [visited, setVisited] = useState(readVisited);
+
+    useEffect(() => {
+      localStorage.setItem(storageKey, JSON.stringify([...visited]));
+      document.querySelector(".travel-map-count").textContent =
+        `${visited.size} ${visited.size === 1 ? "place" : "places"} visited`;
+    }, [visited]);
+
+    function togglePlace(name) {
+      setVisited((current) => {
+        const next = new Set(current);
+        if (next.has(name)) next.delete(name);
+        else next.add(name);
+        return next;
+      });
+    }
+
+    const stateMap = h(
+      ComposableMap,
+      {
+        className: "us-map",
+        width: 980,
+        height: 620,
+        projection: "geoAlbersUsa",
+        projectionConfig: { scale: 1050 },
+        role: "img",
+        "aria-label": "Map of the United States; select a state to mark it visited"
+      },
+      h(
+        Geographies,
+        { geography: geographyUrl },
+        ({ geographies }) => geographies.map((geography) => {
+          const name = geography.properties.name;
+          const isVisited = visited.has(name);
+          return h(Geography, {
+            key: geography.rsmKey,
+            geography,
+            fill: isVisited ? "#EDBBBD" : "#ede6db",
+            stroke: "#000000",
+            strokeWidth: 0.4,
+            role: "button",
+            tabIndex: 0,
+            "aria-label": `${name}${isVisited ? ", visited" : ", not visited"}`,
+            "aria-pressed": isVisited,
+            onClick: () => togglePlace(name),
+            onKeyDown: (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                togglePlace(name);
+              }
+            },
+            style: {
+              default: { outline: "none" },
+              hover: { fill: isVisited ? "#EDBBBD" : "#e1d8cc", outline: "none" },
+              pressed: { outline: "none" }
+            }
+          });
+        })
+      )
+    );
+
+    return h(React.Fragment, null,
+      stateMap,
+      h("section", { className: "territory-section", "aria-labelledby": "territory-heading" },
+        h("h2", { id: "territory-heading" }, "Territories"),
+        h("div", { className: "territory-list" }, territories.map((name) => {
+          const isVisited = visited.has(name);
+          return h("button", {
+            key: name,
+            type: "button",
+            className: "territory-toggle",
+            "aria-pressed": isVisited,
+            onClick: () => togglePlace(name)
+          }, name);
+        }))
+      )
+    );
+  }
+
+  createRoot(document.getElementById("travel-map-app")).render(h(TravelMap));
+</script>
