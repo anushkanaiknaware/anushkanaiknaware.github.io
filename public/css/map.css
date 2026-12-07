@@ -5,10 +5,6 @@ body:has(.travel-map) .container.content {
   padding-left: 1.5rem;
 }
 
-body:has(.travel-map) .masthead-title {
-  text-align: center;
-}
-
 .travel-map {
   width: 100%;
   max-width: 68rem;
@@ -22,7 +18,7 @@ body:has(.travel-map) .masthead-title {
 .travel-map-header h1,
 .territory-section h2 {
   margin: 0;
-  font-size: 1.8rem;
+  font-size: 1.1rem;
 }
 
 .us-map {
@@ -51,9 +47,10 @@ body:has(.travel-map) .masthead-title {
 }
 
 .territory-item {
+  display: inline-block;
   padding: .3rem .6rem;
-  border: 1px solid rgba(0, 0, 0, .4);
-  border-radius: 2px;
+  border: 1px solid #000;
+  border-radius: 0;
   color: #313131;
   background: #ede6db;
   font: inherit;
@@ -94,8 +91,4 @@ body:has(.travel-map) .masthead-title {
     padding-left: 1rem;
   }
 
-  .travel-map-header h1,
-  .territory-section h2 {
-    font-size: 1.45rem;
-  }
 }
