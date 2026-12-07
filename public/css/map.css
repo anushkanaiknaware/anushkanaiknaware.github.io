@@ -22,7 +22,7 @@ body:has(.travel-map) .container.content {
 
 .us-map {
   display: block;
-  width: 50.4%;
+  width: 60.48%;
   height: auto;
   margin: 0 auto;
   overflow: visible;
@@ -34,7 +34,7 @@ body:has(.travel-map) .container.content {
 
 .world-map {
   display: block;
-  width: 50.4%;
+  width: 60.48%;
   height: auto;
   margin: 0 auto;
   overflow: visible;
