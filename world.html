@@ -1,0 +1,178 @@
+---
+layout: default
+title: World Map
+map_page: true
+---
+
+<main class="travel-map world-travel-map">
+  <header class="travel-map-header">
+    <h1>World Map</h1>
+  </header>
+
+  <div id="world-map-app" aria-label="World map showing visited countries in pink"></div>
+
+  <div class="map-legend" aria-label="Map legend">
+    <span><i class="legend-swatch visited-swatch" aria-hidden="true"></i> Visited</span>
+    <span><i class="legend-swatch unvisited-swatch" aria-hidden="true"></i> Not visited</span>
+  </div>
+
+  <section class="world-regions" aria-label="Visited countries by United Nations M49 region">
+    <div id="world-regions-list"></div>
+  </section>
+
+  <p class="map-source">Country identifiers and regions follow the United Nations M49 standard.</p>
+</main>
+
+<script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.3.1",
+      "react/": "https://esm.sh/react@18.3.1/",
+      "react-dom": "https://esm.sh/react-dom@18.3.1",
+      "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+      "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+      "react-simple-maps": "https://esm.sh/react-simple-maps@3.0.0?external=react"
+    }
+  }
+</script>
+<script type="module">
+  import React from "react";
+  import { createRoot } from "react-dom/client";
+  import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+
+  const h = React.createElement;
+  const geographyUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
+  const regions = [
+    {
+      name: "Africa",
+      subregions: [
+        { name: "Southern Africa", countries: [
+           { code: "072", name: "Botswana" },
+           { code: "710", name: "South Africa" }
+        ] }
+      ]
+    },
+    {
+      name: "Americas",
+      subregions: [
+        { name: "Northern America", countries: [
+           { code: "840", name: "United States of America" },
+           { code: "124", name: "Canada" }
+        ] },
+        { name: "Caribbean", countries: [
+           { code: "044", name: "Bahamas" }
+        ] },
+        { name: "Central America", countries: [
+           { code: "188", name: "Costa Rica" }
+        ] }
+      ]
+    },
+    {
+      name: "Asia",
+      subregions: [
+        { name: "Southern Asia", countries: [
+           { code: "356", name: "India" }
+        ] },
+        { name: "Western Asia", countries: [
+           { code: "784", name: "United Arab Emirates" }
+        ] }
+      ]
+    },
+    {
+      name: "Europe",
+      subregions: [
+        { name: "Northern Europe", countries: [
+           { code: "826", name: "United Kingdom" },
+           { code: "352", name: "Iceland" },
+           { code: "208", name: "Denmark" }
+        ] },
+        { name: "Western Europe", countries: [
+           { code: "276", name: "Germany" },
+           { code: "250", name: "France" },
+           { code: "528", name: "Netherlands" },
+           { code: "056", name: "Belgium" },
+           { code: "756", name: "Switzerland" }
+        ] },
+        { name: "Southern Europe", countries: [
+           { code: "380", name: "Italy" },
+           { code: "724", name: "Spain" },
+           { code: "020", name: "Andorra" },
+           { code: "336", name: "Holy See (Vatican City)" }
+        ] }
+      ]
+    },
+    {
+      name: "Oceania",
+      subregions: [
+        { name: "Australia and New Zealand", countries: [
+           { code: "036", name: "Australia" },
+           { code: "554", name: "New Zealand" }
+        ] }
+      ]
+    }
+  ];
+  const visitedM49Codes = new Set(
+    regions.reduce((codes, region) => codes.concat(
+      region.subregions.reduce((subregionCodes, subregion) =>
+        subregionCodes.concat(subregion.countries.map((country) => country.code)), [])
+    ), [])
+  );
+
+  function WorldMap() {
+    return h(
+      ComposableMap,
+      {
+        className: "world-map",
+        width: 1000,
+        height: 560,
+        projection: "geoEqualEarth",
+        projectionConfig: { scale: 155 },
+        role: "img",
+        "aria-label": "World map showing visited countries in pink"
+      },
+      h(
+        Geographies,
+        { geography: geographyUrl },
+        ({ geographies }) => geographies.map((geography) => {
+          const code = String(geography.id).padStart(3, "0");
+          const isVisited = visitedM49Codes.has(code);
+          return h(Geography, {
+            key: geography.rsmKey,
+            geography,
+            fill: isVisited ? "#EDBBBD" : "#ede6db",
+            stroke: "#000000",
+            strokeWidth: 0.4,
+            style: {
+              default: { outline: "none" },
+              hover: { outline: "none" },
+              pressed: { outline: "none" }
+            }
+          });
+        })
+      )
+    );
+  }
+
+  function VisitedRegions() {
+    const regionList = regions.map((region) => h(
+      "section",
+      { className: "world-region", key: region.name, "aria-labelledby": `region-${region.name}` },
+      h("h2", { id: `region-${region.name}` }, region.name),
+      h("div", { className: "world-subregions" }, region.subregions.map((subregion) => h(
+        "div",
+        { className: "world-subregion", key: subregion.name },
+        h("h3", null, subregion.name),
+        h("div", { className: "territory-list" }, subregion.countries.map((country) => h(
+          "span",
+          { className: "country-item", key: country.code },
+          country.name
+        )))
+      )))
+    ));
+
+    return h(React.Fragment, null, regionList);
+  }
+
+  createRoot(document.getElementById("world-map-app")).render(h(WorldMap));
+  createRoot(document.getElementById("world-regions-list")).render(h(VisitedRegions));
+</script>

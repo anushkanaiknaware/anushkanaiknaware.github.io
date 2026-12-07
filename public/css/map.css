@@ -23,12 +23,25 @@ body:has(.travel-map) .container.content {
 
 .us-map {
   display: block;
-  width: 100%;
+  width: 42%;
   height: auto;
+  margin: 0 auto;
   overflow: visible;
 }
 
 .us-map path {
+  cursor: default;
+}
+
+.world-map {
+  display: block;
+  width: 42%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.world-map path {
   cursor: default;
 }
 
@@ -55,6 +68,46 @@ body:has(.travel-map) .container.content {
   background: #ede6db;
   font: inherit;
   font-size: .78rem;
+}
+
+.country-item {
+  display: inline-block;
+  padding: .3rem .6rem;
+  border: 1px solid #000;
+  color: #313131;
+  background: #ede6db;
+  font: inherit;
+  font-size: .78rem;
+}
+
+.world-regions {
+  margin-top: 1rem;
+}
+
+.world-region {
+  margin-top: 1.25rem;
+}
+
+.world-region h2 {
+  margin: 0 0 .65rem;
+  font-size: 1.1rem;
+}
+
+.world-subregions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: .75rem 1rem;
+}
+
+.world-subregion h3 {
+  margin: 0 0 .45rem;
+  font-size: .85rem;
+}
+
+.map-source {
+  margin-top: 1rem;
+  font-size: .72rem;
+  color: #515151;
 }
 
 .map-legend {
