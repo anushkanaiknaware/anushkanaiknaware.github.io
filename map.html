@@ -1,16 +1,15 @@
 ---
 layout: default
-title: Travel Map
+title: United States of America
 map_page: true
 ---
 
 <main class="travel-map" id="travel-map">
   <header class="travel-map-header">
-    <h1>Places I've Been</h1>
-    <p class="travel-map-count" aria-live="polite"></p>
+    <h1>United States of America</h1>
   </header>
 
-  <div id="travel-map-app" aria-label="Interactive map of the United States"></div>
+  <div id="travel-map-app" aria-label="Map of the United States"></div>
 
   <div class="map-legend" aria-label="Map legend">
     <span><i class="legend-swatch visited-swatch" aria-hidden="true"></i> Visited</span>
@@ -31,14 +30,13 @@ map_page: true
   }
 </script>
 <script type="module">
-  import React, { useEffect, useState } from "react";
+  import React from "react";
   import { createRoot } from "react-dom/client";
   import { ComposableMap, Geographies, Geography } from "react-simple-maps";
 
   const h = React.createElement;
   const geographyUrl = "https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json";
-  const storageKey = "anushka-travel-map-visited-v3";
-  const initialVisited = [
+  const visited = new Set([
     "Alaska",
     "Arizona",
     "California",
@@ -81,7 +79,7 @@ map_page: true
     "West Virginia",
     "Wisconsin",
     "Wyoming"
-  ];
+  ]);
   const territories = [
     "American Samoa",
     "Guam",
@@ -90,35 +88,7 @@ map_page: true
     "U.S. Virgin Islands"
   ];
 
-  function readVisited() {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved === null) return new Set(initialVisited);
-      const places = JSON.parse(saved);
-      return new Set(Array.isArray(places) ? places : initialVisited);
-    } catch {
-      return new Set(initialVisited);
-    }
-  }
-
   function TravelMap() {
-    const [visited, setVisited] = useState(readVisited);
-
-    useEffect(() => {
-      localStorage.setItem(storageKey, JSON.stringify([...visited]));
-      document.querySelector(".travel-map-count").textContent =
-        `${visited.size} ${visited.size === 1 ? "place" : "places"} visited`;
-    }, [visited]);
-
-    function togglePlace(name) {
-      setVisited((current) => {
-        const next = new Set(current);
-        if (next.has(name)) next.delete(name);
-        else next.add(name);
-        return next;
-      });
-    }
-
     const stateMap = h(
       ComposableMap,
       {
@@ -128,7 +98,7 @@ map_page: true
         projection: "geoAlbersUsa",
         projectionConfig: { scale: 1050 },
         role: "img",
-        "aria-label": "Map of the United States; select a state to mark it visited"
+        "aria-label": "Map of the United States showing visited states in pink"
       },
       h(
         Geographies,
@@ -142,20 +112,9 @@ map_page: true
             fill: isVisited ? "#EDBBBD" : "#ede6db",
             stroke: "#000000",
             strokeWidth: 0.4,
-            role: "button",
-            tabIndex: 0,
-            "aria-label": `${name}${isVisited ? ", visited" : ", not visited"}`,
-            "aria-pressed": isVisited,
-            onClick: () => togglePlace(name),
-            onKeyDown: (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                togglePlace(name);
-              }
-            },
             style: {
               default: { outline: "none" },
-              hover: { fill: isVisited ? "#EDBBBD" : "#e1d8cc", outline: "none" },
+              hover: { outline: "none" },
               pressed: { outline: "none" }
             }
           });
@@ -168,13 +127,9 @@ map_page: true
       h("section", { className: "territory-section", "aria-labelledby": "territory-heading" },
         h("h2", { id: "territory-heading" }, "Territories"),
         h("div", { className: "territory-list" }, territories.map((name) => {
-          const isVisited = visited.has(name);
-          return h("button", {
+          return h("span", {
             key: name,
-            type: "button",
-            className: "territory-toggle",
-            "aria-pressed": isVisited,
-            onClick: () => togglePlace(name)
+            className: "territory-item"
           }, name);
         }))
       )

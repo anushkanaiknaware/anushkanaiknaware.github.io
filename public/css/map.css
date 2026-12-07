@@ -5,6 +5,10 @@ body:has(.travel-map) .container.content {
   padding-left: 1.5rem;
 }
 
+body:has(.travel-map) .masthead-title {
+  text-align: center;
+}
+
 .travel-map {
   width: 100%;
   max-width: 68rem;
@@ -12,23 +16,13 @@ body:has(.travel-map) .container.content {
 }
 
 .travel-map-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
   margin-bottom: .5rem;
 }
 
-.travel-map-header h1 {
+.travel-map-header h1,
+.territory-section h2 {
   margin: 0;
   font-size: 1.8rem;
-}
-
-.travel-map-count {
-  flex: none;
-  margin: 0;
-  color: #515151;
-  font-size: .85rem;
 }
 
 .us-map {
@@ -39,8 +33,7 @@ body:has(.travel-map) .container.content {
 }
 
 .us-map path {
-  cursor: pointer;
-  transition: fill .15s ease;
+  cursor: default;
 }
 
 .territory-section {
@@ -48,8 +41,7 @@ body:has(.travel-map) .container.content {
 }
 
 .territory-section h2 {
-  margin: 0 0 .65rem;
-  font-size: 1.1rem;
+  margin-bottom: .65rem;
 }
 
 .territory-list {
@@ -58,7 +50,7 @@ body:has(.travel-map) .container.content {
   gap: .5rem;
 }
 
-.territory-toggle {
+.territory-item {
   padding: .3rem .6rem;
   border: 1px solid rgba(0, 0, 0, .4);
   border-radius: 2px;
@@ -66,16 +58,6 @@ body:has(.travel-map) .container.content {
   background: #ede6db;
   font: inherit;
   font-size: .78rem;
-  cursor: pointer;
-}
-
-.territory-toggle[aria-pressed="true"] {
-  background: #EDBBBD;
-}
-
-.territory-toggle:focus-visible {
-  outline: 2px solid #313131;
-  outline-offset: 2px;
 }
 
 .map-legend {
@@ -112,7 +94,8 @@ body:has(.travel-map) .container.content {
     padding-left: 1rem;
   }
 
-  .travel-map-header h1 {
+  .travel-map-header h1,
+  .territory-section h2 {
     font-size: 1.45rem;
   }
 }
