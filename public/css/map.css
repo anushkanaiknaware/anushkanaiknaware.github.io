@@ -15,8 +15,7 @@ body:has(.travel-map) .container.content {
   margin-bottom: .5rem;
 }
 
-.travel-map-header h1,
-.territory-section h2 {
+.travel-map-header h1 {
   margin: 0;
   font-size: 1.1rem;
 }
@@ -50,7 +49,8 @@ body:has(.travel-map) .container.content {
 }
 
 .territory-section h2 {
-  margin-bottom: .65rem;
+  margin: 0 0 .65rem;
+  font-size: .78rem;
 }
 
 .territory-list {
@@ -70,43 +70,9 @@ body:has(.travel-map) .container.content {
   font-size: .78rem;
 }
 
-.country-item {
-  display: inline-block;
-  padding: .3rem .6rem;
-  border: 1px solid #000;
-  color: #313131;
-  background: #ede6db;
-  font: inherit;
-  font-size: .78rem;
-}
-
-.world-regions {
-  margin-top: 1rem;
-}
-
-.world-region {
-  margin-top: 1.25rem;
-}
-
-.world-region h2 {
-  margin: 0 0 .65rem;
-  font-size: 1.1rem;
-}
-
-.world-subregions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: .75rem 1rem;
-}
-
-.world-subregion h3 {
-  margin: 0 0 .45rem;
-  font-size: .85rem;
-}
-
 .map-source {
   margin-top: 1rem;
-  font-size: .72rem;
+  font-size: .78rem;
   color: #515151;
 }
 
