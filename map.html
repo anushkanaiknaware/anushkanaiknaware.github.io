@@ -120,8 +120,7 @@ map_page: true
 
     return h(React.Fragment, null,
       stateMap,
-      h("section", { className: "territory-section", "aria-labelledby": "territory-heading" },
-        h("h2", { id: "territory-heading" }, "Territories"),
+      h("section", { className: "territory-section", "aria-label": "U.S. territories" },
         h("div", { className: "territory-list" }, territories.map((name) => {
           return h("span", {
             key: name,
