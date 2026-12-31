@@ -1,0 +1,103 @@
+---
+layout: default
+title: World Map
+map_page: true
+description: "A map of the world showing the countries Anushka Naiknaware has visited."
+---
+
+<main class="travel-map world-travel-map">
+  <div class="world-map-layout">
+    <aside class="visited-country-list" aria-label="Countries visited by region">
+      <section>
+        <h2><strong>Africa</strong></h2>
+        <p>Botswana<br>South Africa</p>
+      </section>
+      <section>
+        <h2><strong>Americas</strong></h2>
+        <p>Bahamas<br>Canada<br>Costa Rica<br>Mexico<br>United States</p>
+      </section>
+      <section>
+        <h2><strong>Asia</strong></h2>
+        <p>India<br>United Arab Emirates</p>
+      </section>
+      <section>
+        <h2><strong>Europe</strong></h2>
+        <p>Andorra<br>Belgium<br>Denmark<br>France<br>Germany<br>Iceland<br>Italy<br>Netherlands<br>Spain<br>Switzerland<br>United Kingdom<br>Vatican City</p>
+      </section>
+      <section>
+        <h2><strong>Oceania</strong></h2>
+        <p>Australia<br>New Zealand</p>
+      </section>
+    </aside>
+    <div id="world-map-app" aria-label="World map showing visited countries in pink"></div>
+  </div>
+
+  <div class="map-legend" aria-label="Map legend">
+    <span><i class="legend-swatch visited-swatch" aria-hidden="true"></i> Visited</span>
+    <span><i class="legend-swatch unvisited-swatch" aria-hidden="true"></i> Not visited</span>
+  </div>
+
+  <p class="map-source">Country identifiers and regions follow the United Nations M49 standard</p>
+</main>
+
+<script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.3.1",
+      "react/": "https://esm.sh/react@18.3.1/",
+      "react-dom": "https://esm.sh/react-dom@18.3.1",
+      "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+      "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+      "react-simple-maps": "https://esm.sh/react-simple-maps@3.0.0?external=react"
+    }
+  }
+</script>
+<script type="module">
+  import React from "react";
+  import { createRoot } from "react-dom/client";
+  import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+
+  const h = React.createElement;
+  const geographyUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
+  const visitedM49Codes = new Set([
+    "020", "036", "044", "056", "072", "124", "188", "208", "250", "276", "336",
+    "352", "356", "380", "484", "554", "528", "710", "724", "756", "784", "826", "840"
+  ]);
+
+  function WorldMap() {
+    return h(
+      ComposableMap,
+      {
+        className: "world-map",
+        width: 1000,
+        height: 560,
+        projection: "geoEqualEarth",
+        projectionConfig: { scale: 155 },
+        role: "img",
+        "aria-label": "World map showing visited countries in pink"
+      },
+      h(
+        Geographies,
+        { geography: geographyUrl },
+        ({ geographies }) => geographies.map((geography) => {
+          const code = String(geography.id).padStart(3, "0");
+          const isVisited = visitedM49Codes.has(code);
+          return h(Geography, {
+            key: geography.rsmKey,
+            geography,
+            fill: isVisited ? "#EDBBBD" : "#ede6db",
+            stroke: "#000000",
+            strokeWidth: 0.4,
+            style: {
+              default: { outline: "none" },
+              hover: { outline: "none" },
+              pressed: { outline: "none" }
+            }
+          });
+        })
+      )
+    );
+  }
+
+  createRoot(document.getElementById("world-map-app")).render(h(WorldMap));
+</script>

@@ -1,0 +1,67 @@
+---
+layout: default
+title: Home
+description: "Anushka Naiknaware works in quantum hardware engineering and international relations, with a background in electrical engineering and political science."
+---
+
+{% assign about_post = site.posts | where: "permalink", "/about/" | first %}
+
+<div class="posts">
+  <div class="post home-post">
+    <div class="home-content">
+      <img class="home-image" src="{{ '/profile_github_site.jpg' | relative_url }}" alt="">
+
+      <div class="home-text">
+        {% capture home_text %}
+
+My personal drive comes from my commitment to a life bridging innovation and public service. I build hardware for quantum computers and sensors; occasionally I work on international relations projects and teach.
+
+On the technical side, I was previously an intern at [IBM Quantum](https://www.ibm.com/quantum/hardware) and [MIT CQE](https://cqe.mit.edu/).
+My ability to build things has been supported and recognized by fellowships, scholarships, press and awards. I studied Electrical Engineering & Political Science at MIT.
+
+*This personal site does not represent the views of my employers or any otherwise affiliated entities, past or present.*
+
+        {% endcapture %}
+        {{ home_text | markdownify }}
+      </div>
+    </div>
+    <p class="home-links">
+      <button class="home-about-toggle" id="home-about-toggle" type="button" aria-expanded="false" aria-controls="home-about-content">About Me</button>
+      <span class="home-link-separator" aria-hidden="true">/</span>
+      <a href="mailto:{{ site.author.email }}" id="home-email-toggle" aria-expanded="false" aria-controls="home-email-content">Email</a>
+    </p>
+    <div class="home-toggle-content">
+      <section class="home-about" id="home-about-content" hidden>
+        {{ about_post.content }}
+      </section>
+      <section class="home-about" id="home-email-content" hidden>
+        <strong>I am always excited to meet new people, never hesitate to reach out at anushka@alum.mit.edu.</strong>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const aboutToggle = document.getElementById("home-about-toggle");
+  const aboutContent = document.getElementById("home-about-content");
+  const emailToggle = document.getElementById("home-email-toggle");
+  const emailContent = document.getElementById("home-email-content");
+
+  aboutToggle.addEventListener("click", () => {
+    const isExpanded = aboutToggle.getAttribute("aria-expanded") === "true";
+    aboutToggle.setAttribute("aria-expanded", String(!isExpanded));
+    aboutContent.hidden = isExpanded;
+    emailToggle.setAttribute("aria-expanded", "false");
+    emailContent.hidden = true;
+  });
+
+  emailToggle.addEventListener("click", () => {
+    const isExpanded = emailToggle.getAttribute("aria-expanded") === "true";
+    emailToggle.setAttribute("aria-expanded", String(!isExpanded));
+    emailContent.hidden = isExpanded;
+    aboutToggle.setAttribute("aria-expanded", "false");
+    aboutContent.hidden = true;
+  });
+</script>
+
+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+  {% include head.html %}
+
+  <body>
+
+    <div class="wrap">
+      <div class="masthead">
+        <div class="container">
+          <h3 class="masthead-title">
+            <a href="{{ site.baseurl }}/" title="Home">{{ site.title }}</a>
+            <small>{{ site.tagline }}</small>
+          </h3>
+        </div>
+      </div>
+
+      <div class="container content">
+        {{ content }}
+      </div>
+
+      <footer class="site-footer">
+        Modifications + Content &copy; Anushka Naiknaware, 2026. MIT License.<br>
+        <a href="https://github.com/poole/lanyon/tree/master">Original Source Code</a> &copy; Mark Otto, 2014. MIT License.
+      </footer>
+    </div>
+
+  </body>
+</html>
